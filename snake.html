@@ -184,7 +184,15 @@
     ctx.save();
     ctx.shadowColor = '#e94560';
     ctx.shadowBlur = 12;
-    drawCell(food.x, food.y, '#e94560', 6);
+    ctx.fillStyle = '#e94560';
+    ctx.beginPath();
+    ctx.arc(
+      food.x * CELL + CELL / 2,
+      food.y * CELL + CELL / 2,
+      CELL / 2 - 2,
+      0, Math.PI * 2
+    );
+    ctx.fill();
     ctx.restore();
 
     // Snake
